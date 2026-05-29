@@ -1,5 +1,5 @@
 Timing Analyzer report for top
-Fri Oct 17 17:29:05 2025
+Fri May 29 10:35:41 2026
 Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
@@ -96,16 +96,16 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------+-------------+
 ; Processors                 ; Number      ;
 +----------------------------+-------------+
-; Number detected on machine ; 4           ;
-; Maximum allowed            ; 4           ;
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 16          ;
 ;                            ;             ;
-; Average used               ; 1.07        ;
-; Maximum used               ; 4           ;
+; Average used               ; 1.15        ;
+; Maximum used               ; 16          ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;   5.2%      ;
-;     Processors 3-4         ;   1.2%      ;
+;     Processor 2            ;   3.6%      ;
+;     Processors 3-16        ;   0.8%      ;
 +----------------------------+-------------+
 
 
@@ -548,7 +548,7 @@ No paths to report.
 ; -5.588  ; adc:adc_inst|iic_drive:iic_drive_inst|cnt_scl[10] ; adc:adc_inst|iic_drive:iic_drive_inst|iic_state.W_DATA ; sys_clk      ; sys_clk     ; 1.000        ; -0.072     ; 6.518      ;
 ; -5.565  ; adc:adc_inst|iic_rdata_reg[7]                     ; adc:adc_inst|adc_bcd[8]                                ; sys_clk      ; sys_clk     ; 1.000        ; -0.090     ; 6.477      ;
 ; -5.565  ; adc:adc_inst|iic_rdata_reg[7]                     ; adc:adc_inst|adc_bcd[9]                                ; sys_clk      ; sys_clk     ; 1.000        ; -0.090     ; 6.477      ;
-; -5.560  ; adc:adc_inst|iic_drive:iic_drive_inst|byte_cnt[5] ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[9]     ; sys_clk      ; sys_clk     ; 1.000        ; -0.078     ; 6.484      ;
+; -5.560  ; adc:adc_inst|iic_rdata_reg[6]                     ; adc:adc_inst|adc_bcd[7]                                ; sys_clk      ; sys_clk     ; 1.000        ; -0.088     ; 6.474      ;
 +---------+---------------------------------------------------+--------------------------------------------------------+--------------+-------------+--------------+------------+------------+
 
 
@@ -559,6 +559,12 @@ No paths to report.
 +-------+---------------------------------------------------------------------+---------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
 ; 0.400 ; adc:adc_inst|iic_drive:iic_drive_inst|sda_ctrl                      ; adc:adc_inst|iic_drive:iic_drive_inst|sda_ctrl                      ; sys_clk      ; sys_clk     ; 0.000        ; 0.074      ; 0.669      ;
 ; 0.400 ; adc:adc_inst|iic_drive:iic_drive_inst|iic_state.START_DEVICE_ADDR   ; adc:adc_inst|iic_drive:iic_drive_inst|iic_state.START_DEVICE_ADDR   ; sys_clk      ; sys_clk     ; 0.000        ; 0.074      ; 0.669      ;
+; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[4]                  ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[4]                  ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
+; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[11]                 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[11]                 ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
+; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[9]                  ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[9]                  ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
+; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[10]                 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[10]                 ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
+; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[8]                  ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[8]                  ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
+; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[6]                  ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[6]                  ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
 ; 0.401 ; seg:seg_inst|bits[3]                                                ; seg:seg_inst|bits[3]                                                ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
 ; 0.401 ; seg:seg_inst|bits[2]                                                ; seg:seg_inst|bits[2]                                                ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
 ; 0.401 ; seg:seg_inst|bits[1]                                                ; seg:seg_inst|bits[1]                                                ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
@@ -575,20 +581,14 @@ No paths to report.
 ; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|iic_state.R_START_DEVICE_ADDR ; adc:adc_inst|iic_drive:iic_drive_inst|iic_state.R_START_DEVICE_ADDR ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
 ; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|iic_state.R_DATA              ; adc:adc_inst|iic_drive:iic_drive_inst|iic_state.R_DATA              ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
 ; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|iic_rw_flag_reg               ; adc:adc_inst|iic_drive:iic_drive_inst|iic_rw_flag_reg               ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
-; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[4]                  ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[4]                  ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
-; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[11]                 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[11]                 ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
-; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[9]                  ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[9]                  ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
-; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[10]                 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[10]                 ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
-; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[8]                  ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[8]                  ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
-; 0.401 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[6]                  ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[6]                  ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.669      ;
 ; 0.416 ; seg:seg_inst|bits[0]                                                ; seg:seg_inst|bits[0]                                                ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.684      ;
 ; 0.416 ; adc:adc_inst|iic_drive:iic_drive_inst|iic_ready                     ; adc:adc_inst|iic_drive:iic_drive_inst|iic_ready                     ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.684      ;
 ; 0.447 ; adc:adc_inst|adc_bcd[9]                                             ; adc:adc_inst|dsp_data[9]                                            ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.715      ;
 ; 0.453 ; adc:adc_inst|iic_drive:iic_drive_inst|cnt_scl[11]                   ; adc:adc_inst|iic_drive:iic_drive_inst|cnt_scl[11]                   ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.721      ;
 ; 0.469 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[10]                 ; adc:adc_inst|iic_drive:iic_drive_inst|iic_rdata[10]                 ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.737      ;
 ; 0.470 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[8]                  ; adc:adc_inst|iic_drive:iic_drive_inst|iic_rdata[8]                  ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.738      ;
-; 0.471 ; adc:adc_inst|adc_bcd[8]                                             ; adc:adc_inst|dsp_data[8]                                            ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.739      ;
 ; 0.471 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[11]                 ; adc:adc_inst|iic_drive:iic_drive_inst|iic_rdata[11]                 ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.739      ;
+; 0.471 ; adc:adc_inst|adc_bcd[8]                                             ; adc:adc_inst|dsp_data[8]                                            ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.739      ;
 ; 0.472 ; adc:adc_inst|iic_drive:iic_drive_inst|iic_rdata[4]                  ; adc:adc_inst|iic_rdata_reg[4]                                       ; sys_clk      ; sys_clk     ; 0.000        ; 0.072      ; 0.739      ;
 ; 0.483 ; adc:adc_inst|iic_drive:iic_drive_inst|byte_cnt[7]                   ; adc:adc_inst|iic_drive:iic_drive_inst|byte_cnt[7]                   ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.751      ;
 ; 0.490 ; seg:seg_inst|bcd[3]                                                 ; seg:seg_inst|seg[3]                                                 ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.758      ;
@@ -626,9 +626,9 @@ No paths to report.
 ; 0.629 ; seg:seg_inst|bcd[1]                                                 ; seg:seg_inst|seg[2]                                                 ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.897      ;
 ; 0.630 ; seg:seg_inst|bcd[0]                                                 ; seg:seg_inst|seg[4]                                                 ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.898      ;
 ; 0.631 ; seg:seg_inst|bcd[1]                                                 ; seg:seg_inst|seg[0]                                                 ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.899      ;
+; 0.645 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[9]                  ; adc:adc_inst|iic_drive:iic_drive_inst|iic_rdata[9]                  ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.913      ;
 ; 0.645 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[5]                  ; adc:adc_inst|iic_drive:iic_drive_inst|iic_rdata[5]                  ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.913      ;
 ; 0.645 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[7]                  ; adc:adc_inst|iic_drive:iic_drive_inst|iic_rdata[7]                  ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.913      ;
-; 0.645 ; adc:adc_inst|iic_drive:iic_drive_inst|rdata_reg[9]                  ; adc:adc_inst|iic_drive:iic_drive_inst|iic_rdata[9]                  ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.913      ;
 ; 0.673 ; adc:adc_inst|iic_drive:iic_drive_inst|iic_ready                     ; adc:adc_inst|iic_drive:iic_drive_inst|iic_state.START_DEVICE_ADDR   ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.941      ;
 ; 0.676 ; seg:seg_inst|bits[0]                                                ; seg:seg_inst|sel[4]                                                 ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.944      ;
 ; 0.682 ; seg:seg_inst|bits[0]                                                ; seg:seg_inst|sel[6]                                                 ; sys_clk      ; sys_clk     ; 0.000        ; 0.073      ; 0.950      ;
@@ -1196,11 +1196,11 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 Info: *******************************************************************
 Info: Running Quartus Prime Timing Analyzer
     Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
-    Info: Processing started: Fri Oct 17 17:29:02 2025
+    Info: Processing started: Fri May 29 10:35:39 2026
 Info: Command: quartus_sta top -c top
 Info: qsta_default_script.tcl version: #1
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
-Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
+Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
 Info (21077): Low junction temperature is 0 degrees C
 Info (21077): High junction temperature is 85 degrees C
 Critical Warning (332012): Synopsys Design Constraints File file not found: 'top.sdc'. A Synopsys Design Constraints File is required by the Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
@@ -1268,9 +1268,9 @@ Info (332146): Worst-case minimum pulse width slack is -3.000
 Info (332102): Design is not fully constrained for setup requirements
 Info (332102): Design is not fully constrained for hold requirements
 Info: Quartus Prime Timing Analyzer was successful. 0 errors, 5 warnings
-    Info: Peak virtual memory: 4774 megabytes
-    Info: Processing ended: Fri Oct 17 17:29:05 2025
-    Info: Elapsed time: 00:00:03
-    Info: Total CPU time (on all processors): 00:00:03
+    Info: Peak virtual memory: 4938 megabytes
+    Info: Processing ended: Fri May 29 10:35:41 2026
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:02
 
 
