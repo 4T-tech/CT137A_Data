@@ -31,7 +31,7 @@
   - 下载器接口表
   - 下载器介绍
 
-- 用户可以在 Intel/Altera 官网注册、下载开发环境，推荐下载 Quartus II 13.1 或 Quartus Prime 20.1（Lite Edition）版本。
+- 用户可以在 Intel/Altera 官网注册、下载开发环境，推荐下载 Quartus II 13.1 或 Quartus Prime 20.1.1（Lite Edition）版本。
 
   - Quartus环境下载地址：https://www.altera.com/downloads/fpga-development-tools/quartus-prime-lite-edition-design-software-version-20-1-1-windows
 
